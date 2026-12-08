@@ -1,0 +1,20 @@
+import TfimPetzFssV2
+
+#print axioms TfimPetzFssV2.contiguous_four_blocks_valid
+#print axioms TfimPetzFssV2.v1_remainder_c_confound
+#print axioms TfimPetzFssV2.conformal_proportional_blocks_exact
+#print axioms TfimPetzFssV2.thermal_saturation_no_linear_growth
+#print axioms TfimPetzFssV2.fixed_block_algebraic_threshold_N_independent
+#print axioms TfimPetzFssV2.conformal_scale_invariance_kappa_one
+#print axioms TfimPetzFssV2.log_linear_interp_monotone_and_bounded
+#print axioms TfimPetzFssV2.coarse_grid_relative_error_exceeds_14pct
+#print axioms TfimPetzFssV2.jw_exact_zero_mode_at_h0
+#print axioms TfimPetzFssV2.jw_edge_mode_exact_telescoping
+#print axioms TfimPetzFssV2.jw_frobenius_trace_identity
+#print axioms TfimPetzFssV2.jw_critical_frobenius_trace
+#print axioms TfimPetzFssV2.doublet_thermal_mixing_monotone
+#print axioms TfimPetzFssV2.ising_nu_one_peak_shift_halving
+#print axioms TfimPetzFssV2.jrsww_cmi_envelope_order
+#print axioms TfimPetzFssV2.cert_jw_T4_symmetric_trace_and_zero_mode
+#print axioms TfimPetzFssV2.cert_jw_T6_edge_telescoping_hx_080
+#print axioms TfimPetzFssV2.cert_spin3_z2_parity_symmetry

@@ -1,0 +1,478 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[left=1.08in,right=0.92in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{seqsplit}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Finite-Size Scaling of Petz Recovery and Conditional Mutual Information Lengths in the Transverse-Field Ising Model},
+  pdfauthor={Lluis Eriksson}
+}
+
+\emergencystretch=1.6em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\deff}{d_{\mathrm{eff}}}
+\newcommand{\dpetz}{d_{\mathrm{eff}}^{\mathrm{Petz}}}
+\newcommand{\dcmi}{d_{\mathrm{eff}}^{\mathrm{CMI}}}
+\newcommand{\dmax}{d_{\max}}
+\newcommand{\Erec}{E_{\mathrm{rec}}}
+\newcommand{\Dtun}{\Delta_{\mathrm{tun}}}
+\newcommand{\xith}{\xi_{\mathrm{th}}}
+
+\title{\textbf{Finite-Size Scaling of Petz Recovery and Conditional Mutual Information Lengths in the Transverse-Field Ising Model: Thermal Saturation, $\mathbb{Z}_2$ Tunneling Crossover, and Exact Conformal Collapse}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026 \\ \smallskip \footnotesize AIRR Record \texttt{ARR-2026-0MHWPSFFX696C8KW} (Version 2, superseding v1 / \texttt{ai.vixra:2601.0040})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Version~1 of this record (\texttt{ARR-2026-0MHWPSFFX696C8KW} v1) studied an operational Petz recovery distance $\dpetz(\varepsilon; N)$ in the open transverse-field Ising chain (TFIM) at fixed inverse temperature $\beta = 12$ with remainder tripartitions $|A| = 2$, $|C| = N - 2 - w$ over the sub-octave window $N \in \{9, 10, 11, 12\}$, reporting threshold-dependent apparent exponents $\kappa(3\times 10^{-3}) \approx 0.44$ and $\kappa(5\times 10^{-3}) \approx 0.26$, an anomalous off-critical baseline drop at $h_x = 0.80$ ($4.66 \to 4.54$ between $N=9$ and $N=10$), and a threshold-dependent pseudocritical peak drift $\nu_{\mathrm{eff}}$. In this second version we resolve all three phenomena analytically, formally, and computationally across five octaves ($N \in [8, 256]$), explicitly distinguishing direct CPTP Petz infidelity $\Erec = 1 - F$ ($N \le 10$ Spin-ED and $N=3$ zero-float) from the conditional mutual information (CMI) recovery length $\dcmi$ bounding Petz from above via the JRSWW inequality ($N \in [12, 256]$). First, full-Hilbert-space Spin-ED reproduces v1's $N=9$ CPTP Petz peak ($5.7266$ vs.\ $5.7280$ at $\varepsilon = 3\times 10^{-3}$) and baselines, and directly reproduces the $N=9 \to 10$ off-critical drop at $\varepsilon = 5\times 10^{-3}$ ($4.6552 \to 4.5406$ vs.\ v1's $4.66 \to 4.54$). An AST-audited pure-stdlib zero-float rational/interval certificate (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, Sylvester $LDL^\top$ + Temple 12-digit enclosures + Davis--Kahan-propagated $8\times 8$ CPTP Petz + 24/24 red-team mutation tests) proves that at $h_x = 0.80, \beta = 12$, the $\mathbb{Z}_2$ tunneling ratio $\beta\Dtun(N)$ crosses unity strictly between $N=9$ ($1.2225$) and $N=10$ ($0.9628$), raising the ground-doublet odd-parity weight $p_-$ from $0.1733$ ($N=8$) to $0.3533$ ($N=12$) and explaining v1's off-critical baseline drop. Second, Jordan--Wigner Majorana covariance calculations---cross-checked against full Spin-ED to $|\Delta I| \le 2.15\times 10^{-14}$ and $|\Delta\Dtun| \le 5.27\times 10^{-15}$---refute asymptotic power-law scaling at fixed $\beta = 12$: over $N = 12 \to 256$, $d_{\mathrm{rem}}^{\mathrm{CMI}}(3\times 10^{-3})$ saturates to $13.97053$ and $d_{\mathrm{f2}}^{\mathrm{CMI}}(3\times 10^{-3})$ to $10.73081$ with $|\kappa_{\mathrm{loc}}(N)| < 3\times 10^{-11}$ for $N \ge 128$, governed by the thermal CMI decay length $\xith = 3.7735 \approx \beta/\pi = 3.8197$ (half the covariance length $\xi_G = 2\beta/\pi$), which by JRSWW also forces $\dpetz$ to saturate. Even at $T = 0$, fixed-block ($|A| = |C| = 2$) CMI decays algebraically ($I(w) \sim w^{-1.601}$ edge, $w^{-1.702}$ bulk on $w \in [6, 24]$), forcing $N$-independent saturation. Third, adopting conformal proportional tripartitions $|A| = |C| = N/16$ removes geometric confounding and fixed-block saturation: using the exact first-crossing definition, \emph{every} critical crossing and \emph{every} interior peak across $N \in [16, 256]$ is 100\% uncensored in all three scaling regimes ($T=0$, $\beta = N$, $\beta = 0.5N$), yielding universal threshold-independent CMI exponents $\kappa_{\mathrm{crit}} \in [0.972, 0.991]$ and $\kappa_{\mathrm{peak}} \in [0.961, 0.993]$, sub-grid peak-shift exponents $\nu_{\mathrm{eff}} = 0.983$ ($T=0$; local $128\to 256$: $\nu_{\mathrm{loc}} = 0.992$), $1.042$ ($\beta=N$; $\nu_{\mathrm{loc}} = 1.018$), and $1.081$ ($\beta=0.5N$) recovering exact 1D Ising $\nu = 1$, and full FSS data collapse of $\dcmi/N$ versus $u = (h_x - 1)N \in [-6, 4]$ to $4.23\times 10^{-3}$ ($T=0$), $2.88\times 10^{-3}$ ($\beta=N$), and $1.96\times 10^{-3}$ ($\beta=0.5N$). Eighteen supporting structural, Jordan--Wigner, and finite-matrix theorems are machine-checked in standalone Mathlib-free Lean~4.36.0 (\texttt{-DwarningAsError=true}, \texttt{0 sorry}).
+\end{abstract}
+
+\section{Introduction and Forensic Resolution of Version~1}
+\label{sec:intro}
+
+Quantum Markov recovery---quantified by the Petz recovery map~\cite{Petz1986,Petz1988} and bounded universally by the conditional mutual information (CMI) $I(A:C\mid B)$ via the Fawzi--Renner and Junge--Renner--Sutter--Wilde--Winter (JRSWW) inequalities~\cite{FawziRenner2015,JRSWW2018}---provides an operational probe of long-range entanglement and thermal screening across quantum phase transitions. In Version~1 of this record (\texttt{ARR-2026-0MHWPSFFX696C8KW} v1, originally archived as \texttt{ai.vixra:2601.0040}~\cite{Eriksson2026v1}), an operational Petz recovery length $\dpetz(\varepsilon; N)$ was extracted from exact diagonalization (ED) of the open transverse-field Ising model (TFIM) at $h_z = 0$, fixed inverse temperature $\beta = 12$, and remainder tripartitions $|A| = 2$, $|C| = N - 2 - w$ over $N \in \{9, 10, 11, 12\}$. Version~1 reported descriptive power-law summaries $\dmax(\varepsilon; N) \sim N^{\kappa(\varepsilon)}$ with $\kappa(3\times 10^{-3}) \approx 0.44$ and $\kappa(5\times 10^{-3}) \approx 0.26$, an unexplained drop in the off-critical baseline at $h_x = 0.80$ between $N=9$ and $N=10$ ($4.66 \to 4.54$ at $\varepsilon = 5\times 10^{-3}$), and a threshold-dependent peak drift $\nu_{\mathrm{eff}}$ extracted on a coarse $h_x$-grid of spacing $\delta h_x = 0.01$. While v1's archival notes already flagged sub-octave functional-form indistinguishability and $|C|$-growth confounding as caveats, neither the underlying physical mechanisms nor the true asymptotic scaling could be established within $N \le 12$.
+
+In this v2 release, we resolve all v1 open questions completely without silently overwriting v1's record, while maintaining a strict separation between direct CPTP Petz evaluation ($N \le 10$) and the JRSWW CMI upper-envelope length $\dcmi$ ($N \in [12, 256]$):
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Exact Spin-ED forensic reproduction and $\mathbb{Z}_2$ doublet crossover:} Full $2^N$-dimensional Spin-ED CPTP Petz calculations reproduce v1's $N=9$ numbers to $0.02\%$ ($5.7266$ vs.\ $5.7280$ at $\varepsilon = 3\times 10^{-3}$; baselines $5.3050$ vs.\ $5.31$ and $4.6552$ vs.\ $4.66$) and directly reproduce v1's Remark~3.1 $N=9 \to 10$ off-critical drop ($4.6552 \to 4.5406$ vs.\ $4.66 \to 4.54$ at $\varepsilon = 5\times 10^{-3}$). We prove analytically and certify without floats that at $h_x = 0.80, \beta = 12$, the lowest Jordan--Wigner tunneling gap $\Dtun(N) = 2\epsilon_0(N)$ crosses the thermal energy scale ($\beta\Dtun = 1$) strictly between $N=9$ ($\beta\Dtun = 1.2225$) and $N=10$ ($\beta\Dtun = 0.9628$). The resulting rise in the two-level ground-doublet odd-parity weight $p_- = (1 + e^{\beta\Dtun})^{-1}$ from $0.1733$ ($N=8$) to $0.3533$ ($N=12$) decoheres the ferromagnetic $\mathbb{Z}_2$ cat state, explaining v1's off-critical baseline drop.
+  \item \textbf{Five-octave refutation of fixed-$\beta$ power-law scaling and fixed-block $T=0$ saturation:} Leveraging the exact Jordan--Wigner reduction to free Majorana fermions~\cite{LiebSchultzMattis1961,Pfeuty1970,Peschel2003}---audited against full Spin-ED at $N = 8, 10$ to $|\Delta I| \le 2.15\times 10^{-14}$---we extend the CMI recovery-length benchmark to $N = 256$. At fixed $\beta = 12, h_x = 1.0$, $\dcmi(\varepsilon; N)$ saturates completely ($d_{\mathrm{rem}}^{\mathrm{CMI}}(3\times 10^{-3}) \to 13.97053$, $d_{\mathrm{f2}}^{\mathrm{CMI}}(3\times 10^{-3}) \to 10.73081$, $|\kappa_{\mathrm{loc}}(N)| < 3\times 10^{-11}$ for $N \ge 128$) with asymptotic exponential CMI decay length $\xith = 3.7735 \approx \beta/\pi = 3.8197$. Because JRSWW bounds $\Erec \le 1 - e^{-I} \le I$, this saturation rigorously forces $\dpetz(\varepsilon; N)$ to saturate as well. Even at $T = 0$, fixed-block ($|A| = |C| = 2$) CMI decays algebraically ($I(w) \sim w^{-1.601}$ edge, $w^{-1.702}$ bulk on $w \in [6, 24]$), forcing $N$-independent saturation.
+  \item \textbf{Uncensored conformal proportional-block CMI FSS recovering $\kappa = 1$ and $\nu = 1$:} Scaling block lengths proportionally to system size ($|A| = |C| = N/16$, $w_{\max} = 7N/8$) eliminates geometric confounding and fixed-block saturation. Using the exact first-crossing definition~\eqref{eq:deff_interp} (which avoids a pure-chain boundary rebound in $I(w)$ as $w \to w_{\max}$ at $T=0, h_x < 1$), \emph{every} critical crossing and \emph{every} interior peak across $N \in \{16, 32, 48, 64, 96, 128, 192, 256\}$ is 100\% uncensored across $T=0$, $\beta = N$, and $\beta = 0.5N$, giving universal threshold-independent $\kappa_{\mathrm{crit}} \in [0.972, 0.991]$, $\kappa_{\mathrm{peak}} \in [0.961, 0.993]$, sub-grid peak-shift exponents $\nu_{\mathrm{eff}} = 0.983$ ($T=0$; $\nu_{\mathrm{loc}} = 0.992$), $1.042$ ($\beta=N$; $\nu_{\mathrm{loc}} = 1.018$), and $1.081$ ($\beta=0.5N$), and full data collapse of $\dcmi/N$ versus $u = (h_x - 1)N \in [-6, 4]$ to $4.23\times 10^{-3}$ ($T=0$), $2.88\times 10^{-3}$ ($\beta=N$), and $1.96\times 10^{-3}$ ($\beta=0.5N$).
+  \item \textbf{Dual formal and zero-float certification:} Eighteen structural, Jordan--Wigner, and finite-matrix theorems are formally checked in standalone Mathlib-free Lean~4.36.0 (\texttt{-DwarningAsError=true}, \texttt{0 sorry}, verbatim \texttt{\#print axioms} ledger and honest scope in Table~\ref{tab:lean_axioms}), paired with an AST-audited pure-stdlib zero-float verifier (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, Sylvester $LDL^\top$ + Temple 12-digit enclosures, Davis--Kahan-propagated explicit $8\times 8$ 3-qubit CPTP Petz without midpoint collapse, and 24/24 red-team mutation tests).
+\end{enumerate}
+
+\section{Model, Jordan--Wigner Reduction, Petz Recovery, and Tripartition Protocols}
+\label{sec:model}
+
+\subsection{Open TFIM Hamiltonian and Exact Majorana Representation}
+We consider the open-boundary transverse-field Ising chain on $N$ qubits with zero longitudinal field ($h_z = 0$):
+\begin{equation}
+  H(h_x) \;=\; -\sum_{j=0}^{N-2} Z_j Z_{j+1} \;-\; h_x \sum_{j=0}^{N-1} X_j, \qquad h_x \ge 0,
+  \label{eq:tfim}
+\end{equation}
+where $X_j, Y_j, Z_j$ are Pauli operators on site $j \in \{0, \dots, N-1\}$. The Hamiltonian commutes identically with the global $\mathbb{Z}_2$ spin-flip parity operator $P = \prod_{j=0}^{N-1} X_j$ ($[H(h_x), P] = 0$, $P^2 = I$). Introducing the $2N$ Hermitian Majorana fermion operators $a_j = \bigl(\prod_{k<j} X_k\bigr) Z_j$ and $b_j = \bigl(\prod_{k<j} X_k\bigr) Y_j$ satisfying $\{a_j, a_k\} = \{b_j, b_k\} = 2\delta_{jk}$ and $\{a_j, b_k\} = 0$, one has $X_j = i a_j b_j$ and $Z_j Z_{j+1} = -i a_{j+1} b_j$, reducing~\eqref{eq:tfim} to the exact free-fermion bilinear~\cite{LiebSchultzMattis1961,Pfeuty1970,Kitaev2001}:
+\begin{equation}
+  H(h_x) \;=\; i \sum_{j=0}^{N-1}\sum_{k=0}^{N-1} T_{jk}(h_x)\, a_j b_k, \qquad
+  T_{jk}(h_x) \;=\; -h_x\,\delta_{j,k} \;+\; \delta_{j,k+1}.
+  \label{eq:jw_T}
+\end{equation}
+Let $T(h_x) = U \operatorname{diag}(\epsilon_0, \dots, \epsilon_{N-1}) V^\top$ be the singular value decomposition (SVD) of $T(h_x)$ ordered as $0 \le \epsilon_0 \le \epsilon_1 \le \dots \le \epsilon_{N-1}$. In the bogoliubon basis $\eta_m = \frac{1}{2}\sum_j (U_{jm} a_j + i V_{jm} b_j)$, the Hamiltonian diagonalizes as $H = \sum_{m=0}^{N-1} \epsilon_m (2 \eta_m^\dagger \eta_m - 1)$, so every single-quasiparticle excitation carries energy $2\epsilon_m$. In particular, the lowest excitation gap between the even-parity ground state and the odd-parity first excited state is the exact $\mathbb{Z}_2$ tunneling splitting
+\begin{equation}
+  \Dtun(N, h_x) \;=\; E_1 - E_0 \;=\; 2\,\epsilon_0(N, h_x).
+  \label{eq:dtun}
+\end{equation}
+At criticality $h_x = 1$, the eigenvalues of $T(1)^\top T(1)$ are $4\sin^2\!\frac{(2m+1)\pi}{2(2N+1)}$~\cite{LiebSchultzMattis1961,Pfeuty1970}, so the exact singular values of $T(1)$ are $\epsilon_m = 2\sin\frac{(2m+1)\pi}{2(2N+1)}$ ($m = 0, \dots, N-1$), giving $\Dtun(N, 1) = 2\epsilon_0 = 4\sin\frac{\pi}{2(2N+1)} \sim \pi / N$ (dynamical exponent $z = 1$, quasiparticle velocity $v = 2$; e.g., at $N=8$, $4\sin(\pi/34) = 0.369073437853$, matching Table~\ref{tab:zerofloat} to all 12 digits).
+
+For the thermal Gibbs state $\rho_\beta = e^{-\beta H} / \Tr(e^{-\beta H})$ (and its $T \to 0$ limit $\beta \to \infty$ with $\tanh(\beta\epsilon_m) \to 1$ for all $m$ when $h_x > 0$), the $N \times N$ Majorana cross-covariance block $G_{jk} = \langle i a_j b_k \rangle_\beta$ is given exactly by
+\begin{equation}
+  G(\beta, h_x) \;=\; -\,U\,\operatorname{diag}\!\bigl(\tanh(\beta\epsilon_0), \dots, \tanh(\beta\epsilon_{N-1})\bigr)\,V^\top.
+  \label{eq:maj_cov}
+\end{equation}
+Because the Jordan--Wigner string cancels inside any \emph{contiguous} interval $X = [s_0, s_1) \subset \{0, \dots, N-1\}$, the reduced density matrix $\rho_X = \Tr_{X^c}(\rho_\beta)$ is Gaussian in the restricted Majorana operators $\{a_j, b_j\}_{j \in X}$, and its von Neumann entropy (in natural logarithms, nats) is determined exactly by the singular values $\{\nu_\ell\}_{\ell=1}^{|X|} \subset [0, 1]$ of the principal submatrix $G_{XX} = G[s_0:s_1, s_0:s_1]$~\cite{Peschel2003}:
+\begin{equation}
+  S(\rho_X) \;=\; -\sum_{\ell=1}^{|X|} \left( \frac{1+\nu_\ell}{2}\ln\frac{1+\nu_\ell}{2} + \frac{1-\nu_\ell}{2}\ln\frac{1-\nu_\ell}{2} \right).
+  \label{eq:peschel_entropy}
+\end{equation}
+For three contiguous adjacent intervals $A = [s_0, s_1)$, $B = [s_1, s_2)$ (collar width $w = |B|$), and $C = [s_2, s_3)$, all four blocks $AB$, $BC$, $B$, and $ABC$ are contiguous (Theorem~\ref{thm:geometry}), so the exact conditional mutual information
+\begin{equation}
+  I(A:C\mid B) \;=\; S(\rho_{AB}) + S(\rho_{BC}) - S(\rho_B) - S(\rho_{ABC})
+  \label{eq:cmi}
+\end{equation}
+can be evaluated in $O(N^3)$ time for arbitrary $N$ and $\beta$, with zero truncation error.
+
+\subsection{Petz Recovery Infidelity, JRSWW Envelope, and Tripartition Protocols}
+For any full-rank Gibbs state $\rho_{ABC}$ (or on the support of $\rho_B$ at $T=0$), the standard Petz recovery channel $\mathcal{R}_{B\to BC}$ reconstructing $ABC$ from $\rho_{AB}$ is the completely positive trace-preserving (CPTP) map~\cite{Petz1986,Petz1988}
+\begin{equation}
+  \mathcal{R}_{B\to BC}(\rho_{AB}) \;=\; \rho_{BC}^{1/2} \Bigl(\rho_B^{-1/2} \rho_{AB} \rho_B^{-1/2} \otimes I_C\Bigr) \rho_{BC}^{1/2},
+  \label{eq:petz_map}
+\end{equation}
+whose operational recovery error is quantified throughout this work (matching v1 and both verification engines) by the squared-fidelity infidelity:
+\begin{equation}
+  \Erec(w) \;=\; 1 - F\!\bigl(\rho_{ABC},\, \sigma_{ABC}\bigr), \qquad
+  F(\rho, \sigma) \;=\; \Bigl(\Tr\sqrt{\sqrt{\rho}\,\sigma\,\sqrt{\rho}}\Bigr)^2, \qquad
+  \sigma_{ABC} = \mathcal{R}_{B\to BC}(\rho_{AB}).
+  \label{eq:erec}
+\end{equation}
+The universal recovery theorem of Junge et al.~\cite{JRSWW2018} guarantees a rotated Petz map $\mathcal{R}_{\mathrm{rot}}$ obeying $-\ln F(\rho_{ABC}, \mathcal{R}_{\mathrm{rot}}(\rho_{AB})) \le I(A:C\mid B)$, which is equivalent to the infidelity upper bound
+\begin{equation}
+  1 - F\!\bigl(\rho_{ABC},\, \mathcal{R}_{\mathrm{rot}}(\rho_{AB})\bigr) \;\le\; 1 - e^{-I(A:C\mid B)} \;\le\; I(A:C\mid B).
+  \label{eq:jrsww}
+\end{equation}
+In our Spin-ED benchmarks ($N \le 10$), we evaluate the \emph{unrotated} Petz channel~\eqref{eq:petz_map} directly and verify at all 10 checkpoints that $\Erec(w) \le 1 - e^{-I(A:C\mid B)} \le I(A:C\mid B)$ holds with $\Erec(w) / I(A:C\mid B) \in [0.1855, 0.3249]$ (Section~\ref{sec:crosscheck}).
+
+Given a decay curve $E(w)$ (either direct Petz infidelity $\Erec(w)$ for $N \le 10$, yielding $\dpetz(\varepsilon)$, or exact CMI $I(w) = I(A:C\mid B)$ for $N \le 256$, yielding $\dcmi(\varepsilon)$) on integer collar widths $w \in \{1, \dots, w_{\max}\}$ and a target threshold $\varepsilon > 0$, the effective recovery distance $\deff(\varepsilon)$ is defined by log-linear interpolation at the \emph{first downward crossing} $E(w_0) \ge \varepsilon > E(w_0 + 1)$:
+\begin{equation}
+  \deff(\varepsilon) \;=\; w_0 \;+\; \frac{\ln E(w_0) - \ln\varepsilon}{\ln E(w_0) - \ln E(w_0 + 1)},
+  \label{eq:deff_interp}
+\end{equation}
+with right-censoring at $\deff(\varepsilon) = w_{\max}$ only if $E(w) \ge \varepsilon$ for \emph{all} $w \in \{1, \dots, w_{\max}\}$, and left-censoring at $w_{\min} = 1$ if $E(1) \le \varepsilon$. Whenever $\Erec(w) \le I(w)$ holds for all $w$,~\eqref{eq:deff_interp} immediately implies $\dpetz(\varepsilon) \le \dcmi(\varepsilon)$. We compare three tripartition protocols:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Protocol~I (v1 Remainder, $d_{\mathrm{rem}}$):} $A = [0, 2)$, $B = [2, 2+w)$, $C = [2+w, N)$ ($|A|=2$, $|C|=N-2-w$, $w_{\max} = N - 3$).
+  \item \textbf{Protocol~II (Fixed-Block, $d_{\mathrm{f2}}$):} $A = [0, 2)$, $B = [2, 2+w)$, $C = [2+w, 4+w)$ ($|A| = |C| = 2$, $w_{\max} = N - 4$).
+  \item \textbf{Protocol~III (Conformal Proportional, $d_{\mathrm{conf}}$):} $N = 16m$, $|A| = |C| = m = N/16$, $A = [0, m)$, $B = [m, m+w)$, $C = [m+w, 2m+w)$ ($w_{\max} = 14m = 7N/8 = 0.875 N$).
+\end{itemize}
+
+\section{Analytical Theorems and Machine-Checked Lean~4.36.0 Formalization}
+\label{sec:theory}
+
+We now prove the three governing structural theorems and state explicitly which matrix/algebraic identities (\texttt{T1}--\texttt{T3}, \texttt{T8}--\texttt{T12}, \texttt{T16}--\texttt{T18}) and elementary discrete/order sanity lemmas (\texttt{T4}--\texttt{T7}, \texttt{T13}--\texttt{T15}) are machine-checked in standalone Mathlib-free Lean~4.36.0 (\texttt{lean/TfimPetzFssV2.lean}, 18 public theorems, \texttt{-DwarningAsError=true}, \texttt{0 sorry}) versus proven analytically in continuum/CFT form.
+
+\begin{theorem}[Tripartition Geometry, Remainder Confound, and Conformal Aspect Ratios]
+\label{thm:geometry}
+Let $A = [s_0, s_1)$, $B = [s_1, s_2)$, $C = [s_2, s_3)$ be three adjacent intervals in $\{0,\dots,N-1\}$ with lengths $a, w, c$ satisfying $s_0 + a + w + c \le N$.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item All four CMI blocks $AB, BC, B, ABC$ are contiguous intervals obeying $|AB| + |BC| = |B| + |ABC|$, ensuring exact cancellation of Jordan--Wigner strings in~\eqref{eq:peschel_entropy}--\eqref{eq:cmi}.
+  \item In Protocol~I ($|C| = N - a - w$ with $a + w + 1 \le N$), $|C|$ varies simultaneously along both sweep axes: increasing $w \mapsto w+1$ shrinks $|C|$ by $1$, whereas increasing $N \mapsto N+1$ at fixed $w$ grows $|C|$ by $1$. At fixed global state $\rho$ (along $w \mapsto w+1$ at fixed $N$, and across $N \mapsto N+1$ once the local state has converged for $N \gg \xith$), strong subadditivity implies that expanding $C$ monotonically increases $I(A:C\mid B)$, confounding finite-size scaling with target-block growth.
+  \item Under any proportional family $|A| = |C| = \rho N$ ($0 < \rho < 1/2$), the aspect ratios $|A|/N = |C|/N = \rho$ and maximum collar fraction $w_{\max}/N = 1 - 2\rho$ are strictly $N$-invariant (for Protocol~III, $\rho = 1/16 \Rightarrow w_{\max} = 7N/8$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts~(a) and~(c) follow immediately from interval endpoints $s_1 = s_0 + a$, $s_2 = s_1 + w$, $s_3 = s_2 + c$ and are machine-checked in Lean~4.36.0 as \texttt{T1}--\texttt{T3} (with \texttt{T3} matching Protocol~III directly at $N = 16m, \rho = 1/16, w_{\max} = 7N/8$). For~(b), the algebraic identities $(N - a - (w+1)) + 1 = N - a - w$ and $(N+1) - a - w = (N - a - w) + 1$ (\texttt{T2}) combine with data processing of CMI at fixed global state under discarding the final qubit of $C$: $I(A:C_1 C_2 \mid B) - I(A:C_1 \mid B) = I(A:C_2 \mid B C_1) \ge 0$. (At small $N \lesssim \xith$ where $H_N \mapsto H_{N+1}$ shifts the global thermal state itself, the two effects compete; e.g., at $h_x = 0.80, \beta = 12$, doublet decoherence lowers $I$ between $N=8$ and $N=10$.)
+\end{proof}
+
+\begin{theorem}[Exact Edge-Mode Telescoping, Tunneling Gap Bound, and $\mathbb{Z}_2$ Thermal Mixing]
+\label{thm:tunneling}
+Consider the open TFIM Jordan--Wigner matrix $T(h_x) \in \mathbb{R}^{N\times N}$ of~\eqref{eq:jw_T}.
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Frobenius trace and exact $h_x = 0$ zero mode:} For all $N \ge 1$ and $h_x \in \mathbb{R}$, $\Tr(T^\top T) = \sum_{i,j=0}^{N-1} T_{ij}^2 = N h_x^2 + (N - 1)$, specializing to $2N - 1$ at $h_x = 1$. At $h_x = 0$, column $N-1$ and row $0$ of $T(0)$ vanish identically, so $\epsilon_0(N, 0) = 0$ and $\Dtun(N, 0) = 0$.
+  \item \emph{Exact interior telescoping and exponential tunneling upper bound:} For every $0 < h_x < 1$, define the unnormalized edge-localized trial vector $v \in \mathbb{R}^N$ by $v_k = h_x^k$ ($k = 0, \dots, N-1$). Then $(T^\top v)_k = v_{k+1} - h_x v_k = 0$ identically for every interior site $0 \le k \le N-2$, leaving only the boundary component $(T^\top v)_{N-1} = -h_x^N$. Consequently, the Rayleigh quotient of $T T^\top$ yields the exact finite-$N$ tunneling bound
+  \begin{equation}
+    \Dtun(N, h_x)^2 \;=\; 4\,\epsilon_0(N, h_x)^2 \;\le\; 4\,\frac{\|T^\top v\|_2^2}{\|v\|_2^2} \;=\; \frac{4\,h_x^{2N}(1 - h_x^2)}{1 - h_x^{2N}}.
+    \label{eq:rayleigh_dtun}
+  \end{equation}
+  \item \emph{Two-level thermal $\mathbb{Z}_2$ doublet mixing:} In the two-level ferromagnetic ground doublet $\{|+\rangle, |-\rangle\}$ of opposite parity $P|\pm\rangle = \pm|\pm\rangle$ separated by $\Dtun(N, h_x)$, the conditional odd-parity thermal weight $p_-(N) = \bigl(1 + e^{\beta\Dtun(N,h_x)}\bigr)^{-1}$ is strictly increasing as $\Dtun(N, h_x)$ decreases with $N$, crossing $p_- = (1 + e)^{-1} \approx 0.2689$ at $\beta\Dtun = 1$ and approaching the incoherent parity mixture $p_- \to 1/2$ when $\beta\Dtun \ll 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(a): each column $j < N-1$ of $T$ has two nonzero entries $(-h_x, 1)$ contributing $h_x^2 + 1$, while column $N-1$ has only $-h_x$ contributing $h_x^2$, summing to $N h_x^2 + (N-1)$ (proven directly from \texttt{jwEntry} by induction in Lean \texttt{T9}, \texttt{T11}, \texttt{T12}). Part~(b): $(T^\top v)_k = \sum_{i} T_{ik} v_i = -h_x v_k + v_{k+1} = -h_x^{k+1} + h_x^{k+1} = 0$ for $k < N-1$ (cleared of denominators as $q v_{k+1} - p v_k = 0$ in Lean \texttt{T10} for all rational $h_x = p/q$), while $(T^\top v)_{N-1} = -h_x v_{N-1} = -h_x^N$. Since $\|v\|_2^2 = \sum_{k=0}^{N-1} h_x^{2k} = (1 - h_x^{2N})/(1 - h_x^2)$ and $\epsilon_0^2 = \lambda_{\min}(T T^\top) \le \|T^\top v\|_2^2 / \|v\|_2^2$, multiplying by $4$ gives~\eqref{eq:rayleigh_dtun}. Part~(c): $x \mapsto (1 + e^x)^{-1}$ is strictly decreasing on $[0, \infty)$ (cross-multiplied integer ordering check in Lean \texttt{T13}). Because $h_x = 0.80 < 1$,~\eqref{eq:rayleigh_dtun} forces $\Dtun(N, 0.80) \le 2 \cdot 0.8^N \sqrt{0.36/(1 - 0.8^{2N})}$, driving $\beta\Dtun$ through $1$ at $N \approx 9.9$ for $\beta = 12$. In the full $2^N$-dimensional Gibbs state, excited bulk modes ($m \ge 1$) shift the total odd-parity probability $\frac{1}{2}(1 - \prod_m \tanh(\beta\epsilon_m))$ relative to the two-level $p_-$ by only $\approx 5\times 10^{-6}$ at $N=8, h_x=0.80, \beta=12$ ($0.173311$ vs.\ $0.173306$).
+\end{proof}
+
+\begin{theorem}[Thermal Saturation, Fixed-Block Saturation, and Conformal CMI Scaling]
+\label{thm:fss}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Fixed-$\beta$ thermal saturation no-go:} At any fixed $\beta < \infty$ in the 1D TFIM, the Majorana covariance $G(\beta, h_x)$ decays exponentially with correlation length $\xi_G(\beta, h_x)$ ($\xi_G(\beta, 1) = v\beta/\pi = 2\beta/\pi$ in the critical continuum CFT limit with velocity $v = 2$~\cite{CalabreseCardy2009}). Because $I(A:C\mid B)$ enters at quadratic order in the off-diagonal covariance block $G_{AC}$, it obeys a uniform exponential envelope $I(A:C\mid B) \le C_\beta e^{-w/\xith}$ with thermal CMI correlation length $\xith(\beta, 1) = \xi_G/2 = \beta/\pi$. Hence $\dcmi(\varepsilon; N) \le D_{\max}(\beta, \varepsilon) := \xith \ln(C_\beta / \varepsilon)$ uniformly in $N$, which forbids asymptotic power-law growth $N^\kappa$ for every $\kappa > 0$, drives $\kappa_{\mathrm{loc}}(N) = \frac{\ln(\dcmi(N_2)/\dcmi(N_1))}{\ln(N_2/N_1)} \to 0$, and by~\eqref{eq:jrsww} also bounds $\dpetz(\varepsilon; N) \le D_{\max}(\beta, \varepsilon)$.
+  \item \emph{Fixed-block $T = 0$ algebraic saturation:} At $T = 0$, $h_x = 1$, for fixed block sizes $|A| = |C| = a$ independent of $N$, critical CFT mutual information decays algebraically as $I(w) \simeq C_0(a)\, w^{-\alpha_I}$ ($\alpha_I > 0$) for $a \ll w \ll N$. Solving $I(w) = \varepsilon$ yields the $N$-independent crossing width $d_\infty(\varepsilon) = (C_0(a)/\varepsilon)^{1/\alpha_I}$, so fixed-block $\dcmi(\varepsilon; N)$ saturates even at $T = 0$.
+  \item \emph{Universal threshold-independent conformal CMI scaling ($\kappa = 1, \nu = 1$):} Under conformal proportional blocks $|A| = |C| = \rho N$ and either $T=0$ or quantum-critical thermal scaling $\beta = \alpha_\beta N$ ($z = 1$), 1+1D open-boundary Ising CFT covariance implies the finite-size scaling form
+  \begin{equation}
+    I_N(w; h_x) \;=\; \Phi\!\left(\frac{w}{N},\, u;\, \rho, \alpha_\beta\right) + O(N^{-1}), \qquad u \;=\; (h_x - 1) N^{1/\nu}, \quad \nu = 1.
+    \label{eq:cft_collapse}
+  \end{equation}
+  For any fixed threshold $\varepsilon$ strictly inside the monotone bulk-crossing range of $\Phi(\cdot, u)$, inverting $\Phi(x, u) = \varepsilon$ yields $\dcmi(\varepsilon; N) = x_\varepsilon(u)\,N + O(1)$, establishing the universal \emph{threshold-independent} exponent $\kappa = 1$ and pseudocritical peak shift $|1 - h_x^*(N)| = |u^*(\varepsilon, \rho, \alpha_\beta)|\, N^{-1/\nu}$ with $\nu = 1$, together with data collapse of $\dcmi(\varepsilon; N)/N$ versus $u = (h_x - 1)N$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Parts~(a)--(c) follow directly from inverting the uniform exponential bound $I(w) \le C_\beta e^{-w/\xith}$, the fixed-block power law $I(w) \simeq C_0 w^{-\alpha_I}$, and the conformal scaling ansatz~\eqref{eq:cft_collapse} at constant $\varepsilon$. Specifically, if an exact scale-invariant lattice profile satisfies $I(kN, kw) = I(N, w)$ for integer $k \ge 1$, any bracketing pair $I(N, w_0) \ge \varepsilon \ge I(N, w_1)$ lifts to $(kw_0, kw_1)$ at size $kN$ (Lean \texttt{T6}), trapping the discrete crossing width inside $[kw_0, kw_1]$ and hence yielding $\dcmi(\varepsilon; kN) = k\,\dcmi(\varepsilon; N) + O(k)$ (asymptotically $\kappa = 1$). Table~\ref{tab:lean_axioms} records the exact scope of all 18 Lean~4.36.0 declarations: substantive geometry, coarse-grid bias ($>14\%$ at $|1 - h_x^*| \le 0.035$), Jordan--Wigner telescoping/Frobenius, and finite matrix/spin certificates (\texttt{T1}--\texttt{T3}, \texttt{T8}--\texttt{T12}, \texttt{T16}--\texttt{T18}) alongside elementary discrete/order arithmetic checks (\texttt{T4}--\texttt{T7}, \texttt{T13}--\texttt{T15}, where \texttt{T4} formally excludes linear/superlinear growth $\kappa \ge 1$ for bounded sequences while $0 < \kappa < 1$ is excluded analytically in~(a)). The continuum CFT asymptotics~\eqref{eq:cft_collapse} are corroborated across four octaves ($N = 16 \to 256$) in Section~\ref{sec:benchmarks}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact scope and verbatim \texttt{\#print axioms} ledger for all 18 public theorems in \texttt{lean/TfimPetzFssV2.lean} (Lean~4.36.0, Mathlib-free, \texttt{-DwarningAsError=true}, \texttt{0 sorryAx}). Group~I (\texttt{T1}--\texttt{T3}, \texttt{T8}--\texttt{T12}, \texttt{T16}--\texttt{T18}): substantive structural, Jordan--Wigner, and finite matrix/spin certificates. Group~II (\texttt{T4}--\texttt{T7}, \texttt{T13}--\texttt{T15}): elementary discrete/order arithmetic sanity lemmas.}
+\label{tab:lean_axioms}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+ID & Lean Declaration & Verbatim Axioms & Formal Scope \\
+\midrule
+T1 & \texttt{contiguous\_four\_blocks\_valid} & \texttt{[propext, Classical.choice, Quot.sound]} & $\forall s_0,a,w,c,N$ (contiguity) \\
+T2 & \texttt{v1\_remainder\_c\_confound} & \texttt{[propext, Classical.choice, Quot.sound]} & $\forall N,a,w$ ($|C|$ confound) \\
+T3 & \texttt{conformal\_proportional\_blocks\_exact} & \texttt{[propext, Classical.choice, Quot.sound]} & $\forall m\in\mathbb{N}$ ($\rho{=}1/16, w_{\max}{=}7N/8$) \\
+T4 & \texttt{thermal\_saturation\_no\_linear\_growth} & \texttt{[propext, Quot.sound]} & bdd.\ $\Rightarrow d_{\mathrm{eff}}{<}CN$ ($\kappa{\ge}1$ check) \\
+T5 & \texttt{fixed\_block\_algebraic\_threshold\_N\_independent} & \texttt{none} (kernel-pure) & $w{\le}w'\Rightarrow C{\le}\varepsilon w'^\alpha$ (order) \\
+T6 & \texttt{conformal\_scale\_invariance\_kappa\_one} & \texttt{none} (kernel-pure) & bracket lift $(w_0,w_1)\mapsto (kw_0,kw_1)$ \\
+T7 & \texttt{log\_linear\_interp\_monotone\_and\_bounded} & \texttt{[propext, Classical.choice, Quot.sound]} & interp.\ numerator bounds ($\mathbb{Z}$) \\
+T8 & \texttt{coarse\_grid\_relative\_error\_exceeds\_14pct} & \texttt{[propext, Quot.sound]} & $\delta{=}10,|\Delta h_x|{\le}35$ ($>14\%$) \\
+T9 & \texttt{jw\_exact\_zero\_mode\_at\_h0} & \texttt{[propext, Quot.sound]} & $\forall N\in\mathbb{N}$ ($T(0)$ zero mode) \\
+T10 & \texttt{jw\_edge\_mode\_exact\_telescoping} & \texttt{[propext, Quot.sound]} & $\forall p,q,N,k$ ($h_x{=}p/q$ exact) \\
+T11 & \texttt{jw\_frobenius\_trace\_identity} & \texttt{[propext, Classical.choice, Quot.sound]} & $\forall N{\ge}1,h_x$ (direct on \texttt{jwEntry}) \\
+T12 & \texttt{jw\_critical\_frobenius\_trace} & \texttt{[propext, Classical.choice, Quot.sound]} & $\forall N{\ge}1$ ($h_x{=}1$: $2N{-}1$) \\
+T13 & \texttt{doublet\_thermal\_mixing\_monotone} & \texttt{[propext, Quot.sound]} & cross-mult.\ order ($E_1{\ge}E_2{\ge}S$) \\
+T14 & \texttt{ising\_nu\_one\_peak\_shift\_halving} & \texttt{[propext, Quot.sound]} & $N s_N{=}2N s_{2N}\Rightarrow s_N{=}2s_{2N}$ \\
+T15 & \texttt{jrsww\_cmi\_envelope\_order} & \texttt{[propext, Classical.choice, Quot.sound]} & $0{\le}E{\le}B{\le}I$ (order check) \\
+T16 & \texttt{cert\_jw\_T4\_symmetric\_trace\_and\_zero\_mode} & \texttt{none} (kernel-pure) & $N{=}4,h_x{\in}\{0,1,2\}$ (\texttt{decide}) \\
+T17 & \texttt{cert\_jw\_T6\_edge\_telescoping\_hx\_080} & \texttt{[propext, Quot.sound]} & $N{=}6,h_x{=}4/5$ (\texttt{decide}) \\
+T18 & \texttt{cert\_spin3\_z2\_parity\_symmetry} & \texttt{[propext]} & $N{=}3$ ($\dim 8$, \texttt{decide}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Pure-Stdlib Zero-Float Rational and Interval Certification}
+\label{sec:zerofloat}
+
+To verify the $\mathbb{Z}_2$ doublet crossover and exact Spin-Space Petz recovery independently of IEEE-754 floating-point libraries, we built a pure-stdlib Python verifier (\texttt{scripts/\allowbreak verify\_tfim\_petz\_fss\_v2.py}) that self-audits its own Abstract Syntax Tree (AST) before execution and passes \texttt{ZERO\_FLOAT\_AST\_CLEAN} (\texttt{0} float/complex literals, \texttt{0} \texttt{float()} calls, \texttt{0} banned imports such as \texttt{numpy}, \texttt{scipy}, or \texttt{math}; using only \texttt{fractions.Fraction} and arbitrary-precision integers). The verifier executes four deterministic suites sealed by \texttt{MASTER\_SHA256} $=$ \texttt{\seqsplit{b757c97d81437fc11d4713d7d9ff4f357f47faa43abe21ee821a14f1e863f024}}:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Suite~A (Exact Rational JW Identities \& Spin Parity):} Verifies symmetry, $\Tr(T^\top T) = N h_x^2 + (N-1)$, exact interior telescoping $(T^\top v)_k = 0$, and the closed-form Rayleigh bound~\eqref{eq:rayleigh_dtun} in exact rational arithmetic for $N \in \{4, 6, 8, 10, 12\}$ at $h_x = 4/5$ and $N = 8$ at $h_x = 1$, plus exact spin-basis commutation $[H, P] = 0$ for $N = 3$ ($\dim 8$) and $N = 4$ ($\dim 16$).
+  \item \textbf{Suite~B (Sylvester $LDL^\top$ + Temple 12-Digit $\Dtun$ \& Thermal Mixing Enclosures):} For $M = T^\top T \in \mathbb{Q}^{N\times N}$, exact rational $LDL^\top$ factorization certifies Sylvester inertia $[1, 0, N-1]$ of $M - \lambda_{\mathrm{sep}} I$ (proving $\lambda_0 < \lambda_{\mathrm{sep}} < \lambda_1$), and exact rational residual vectors with $\|M u - \mu u\|_2^2 / \|u\|_2^2 < 10^{-34}$ yield Temple lower and Rayleigh upper enclosures certifying $\Dtun = 2\sqrt{\lambda_0}$ to 12 exact decimal digits~\cite{Kato1995,Bhatia1997}. An 88-bit rational Taylor--Lagrange enclosure for $\exp(\beta\Dtun)$ then certifies both $\beta\Dtun$ and the two-level doublet weight $p_- = (1 + e^{\beta\Dtun})^{-1}$ rigorously (Table~\ref{tab:zerofloat}). This proves without a single floating-point operation that at $h_x = 4/5, \beta = 12$, $\beta\Dtun$ crosses unity strictly between $N = 9$ ($1.2225199677 > 1$) and $N = 10$ ($0.9627631402 < 1$).
+  \item \textbf{Suite~C (Davis--Kahan-Propagated Full $8\times 8$ 3-Qubit CPTP Petz Recovery):} Constructs the $8 \times 8$ exact rational spin Hamiltonian $H(h_x)$ for $N = 3$ ($h_x \in \{4/5, 1\}$), certifies the non-degenerate ground state $E_0$ via Sylvester inertia $[1, 0, 7]$ and Temple enclosures, computes the rigorous Davis--Kahan Euclidean perturbation radius $\delta_{\mathrm{DK}} = 2\,\|Hv - \mu v\|_2 / (\|v\|_2(\lambda_{\mathrm{sep}} - \mu)) < 10^{-15}$, and \emph{inflates every component} of the normalized ground-state interval vector $|\psi_0\rangle$ by $\pm\delta_{\mathrm{DK}}$. Propagating full 88-bit outward-rounded intervals without midpoint collapse, Suite~C constructs the explicit $4\times 4$ matrix square root $\rho_{BC}^{1/2} = V \rho_A^{-1/2} V^\top$ (verifying entrywise on all 16 entries that $(\rho_{BC}^{1/2})^2 - \rho_{BC} \ni 0$), builds the explicit $8\times 8$ output state $\sigma_{ABC}$ of~\eqref{eq:petz_map} for $A=\{0\}, B=\{1\}, C=\{2\}$, and certifies directly on the $8\times 8$ matrix that $\Tr(\sigma_{ABC}) = 1.000000000000 \ni 1$ and $\Erec = 1 - \langle\psi_0|\sigma_{ABC}|\psi_0\rangle = 0.128231744078$ ($h_x = 4/5$) and $0.081917947060$ ($h_x = 1$) to 12 exact decimal digits.
+  \item \textbf{Suite~D (24/24 Genuine Red-Team Mutations):} Injects 24 independent adversarial mutations covering JW matrix perturbations (\texttt{M01--M04}), parity-breaking $h_z$ terms (\texttt{M05--M06}), mis-placed Sylvester spectral separators (\texttt{M07--M12}), perturbed eigenvectors (\texttt{M13--M15}), Petz trace violations (\texttt{M16--M18}), domain/interval guards (\texttt{M19--M23}), and Rayleigh ordering inversions (\texttt{M24}); all \texttt{24/24} are caught cleanly.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Zero-float certified $\mathbb{Z}_2$ tunneling gap $\Dtun$, thermal ratio $\beta\Dtun$ ($\beta=12$), two-level doublet odd-parity weight $p_-$, Sylvester inertia $[n_-, n_0, n_+]$ (Suite~B), and Davis--Kahan-propagated explicit $8\times 8$ 3-qubit CPTP Petz infidelity $\Erec = 1 - F$ (Suite~C). Every reported digit is rigorously enclosed in exact rational/interval arithmetic.}
+\label{tab:zerofloat}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}cccccccl@{}}
+\toprule
+Suite & $N$ & $h_x$ & $\Dtun$ (12 digits) & $\beta\Dtun$ ($\beta=12$) & $p_-$ & Sylvester & Certified Observable \\
+\midrule
+B & 8 & $4/5$ & $0.130198030518$ & $1.5623763662$ & $0.1733059183$ & $[1,0,7]$ & $\beta\Dtun > 1$ (cat coherent) \\
+B & 9 & $4/5$ & $0.101876663971$ & $1.2225199677$ & $0.2274932871$ & $[1,0,8]$ & $\beta\Dtun > 1$ (last coherent $N$) \\
+B & 10 & $4/5$ & $0.080230261683$ & $0.9627631402$ & $0.2763253094$ & $[1,0,9]$ & $\beta\Dtun < 1$ (crossover!) \\
+B & 11 & $4/5$ & $0.063473419124$ & $0.7616810295$ & $0.3182814078$ & $[1,0,10]$ & $\beta\Dtun < 1$ (thermal mixing) \\
+B & 12 & $4/5$ & $0.050380898024$ & $0.6045707763$ & $0.3532986697$ & $[1,0,11]$ & $\beta\Dtun < 1$ (strong mixing) \\
+\midrule
+B & 8 & $1$ & $0.369073437853$ & $4.4288812542$ & $0.0117872304$ & $[1,0,7]$ & Critical gap $4\sin(\pi/34)$ \\
+B & 10 & $1$ & $0.298920374346$ & $3.5870444921$ & $0.0269344715$ & $[1,0,9]$ & Critical gap $4\sin(\pi/42)$ \\
+B & 12 & $1$ & $0.251162078117$ & $3.0139449374$ & $0.0467998485$ & $[1,0,11]$ & Critical gap $4\sin(\pi/50)$ \\
+\midrule
+C & 3 & $4/5$ & \multicolumn{2}{c}{$E_0 = -3.009022119781$} & $\Tr(\sigma_{8\times 8})=1$ & $[1,0,7]$ & $\Erec = 0.128231744078$ \\
+C & 3 & $1$ & \multicolumn{2}{c}{$E_0 = -3.493959207435$} & $\Tr(\sigma_{8\times 8})=1$ & $[1,0,7]$ & $\Erec = 0.081917947060$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Numerical Benchmarks over Five Octaves (\texorpdfstring{$N = 8 \to 256$}{N = 8 to 256})}
+\label{sec:benchmarks}
+
+All numerical benchmarks were executed in deterministic single-threaded IEEE-754 double precision via \texttt{scripts/tfim\_petz\_fss\_v2.py} (total wall time $303.9\text{ s}$ on OVH Limburgo), writing BOM-free JSON records validated by our automated \texttt{pytest} suite.
+
+\subsection{Machine-Precision Spin-ED vs.\ Majorana-JW Cross-Check}
+\label{sec:crosscheck}
+Before deploying the $O(N^3)$ Majorana engine up to $N = 256$, we cross-checked it against full $2^N \times 2^N$ Spin-ED Gibbs states ($N = 8, 10$, $\beta = 12$, $|A| = |C| = 2$, $w = N - 4$) across five transverse fields spanning the ferromagnetic, critical, and paramagnetic phases (Table~\ref{tab:crosscheck}). Across all 10 checkpoints, Spin-ED and Majorana-JW agree to machine precision: $\max|\Delta I| = 2.15\times 10^{-14}$ and $\max|\Delta\Dtun| = 5.27\times 10^{-15}$. Direct evaluation of the CPTP Petz infidelity $\Erec = 1 - F$ confirms $|\Tr(\sigma_{ABC}) - 1| \le 3.34\times 10^{-15}$ and strict satisfaction of the JRSWW bound $\Erec \le 1 - e^{-I} \le I$ ($10/10$) with ratio $\Erec / I(A:C\mid B) \in [0.1855, 0.3249]$ (Fig.~\ref{fig:collapse}(b)).
+
+\begin{table}[t]
+\centering
+\caption{Exact machine-precision cross-check between full $2^N$-dimensional Spin-ED Gibbs states and the $O(N^3)$ Jordan--Wigner Majorana engine ($\beta = 12$, fixed blocks $|A|=|C|=2$, $w = N-4$, $\Erec = 1 - F$).}
+\label{tab:crosscheck}
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$N$ & $h_x$ & $\Dtun$ (ED) & $|\Delta\Dtun|$ & $I_{\mathrm{ED}}$ & $|\Delta I|$ & $\Erec$ (Petz) & $\Erec / I$ & JRSWW \\
+\midrule
+8 & 0.80 & 0.13019803 & $2.8\times 10^{-17}$ & 0.06196408 & $5.4\times 10^{-15}$ & 0.01149431 & 0.1855 & PASS \\
+8 & 0.95 & 0.29927503 & $5.3\times 10^{-15}$ & 0.08619869 & $1.9\times 10^{-14}$ & 0.01916964 & 0.2224 & PASS \\
+8 & 1.00 & 0.36907344 & $1.7\times 10^{-15}$ & 0.08197499 & $8.7\times 10^{-15}$ & 0.01993454 & 0.2432 & PASS \\
+8 & 1.05 & 0.44381751 & $3.3\times 10^{-15}$ & 0.07436069 & $3.1\times 10^{-15}$ & 0.01973536 & 0.2654 & PASS \\
+8 & 1.20 & 0.68931508 & $3.6\times 10^{-15}$ & 0.04850053 & $2.1\times 10^{-14}$ & 0.01575905 & 0.3249 & PASS \\
+\midrule
+10 & 0.80 & 0.08023026 & $3.1\times 10^{-16}$ & 0.04640405 & $5.7\times 10^{-15}$ & 0.00874814 & 0.1885 & PASS \\
+10 & 0.95 & 0.23141398 & $8.9\times 10^{-16}$ & 0.07251053 & $2.8\times 10^{-15}$ & 0.01416351 & 0.1953 & PASS \\
+10 & 1.00 & 0.29892037 & $3.2\times 10^{-15}$ & 0.07259725 & $8.2\times 10^{-15}$ & 0.01566648 & 0.2158 & PASS \\
+10 & 1.05 & 0.37261872 & $4.9\times 10^{-15}$ & 0.06841515 & $5.6\times 10^{-15}$ & 0.01637931 & 0.2394 & PASS \\
+10 & 1.20 & 0.61900708 & $2.2\times 10^{-15}$ & 0.04713960 & $4.8\times 10^{-15}$ & 0.01436535 & 0.3047 & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Forensic Audit of Version~1 and the \texorpdfstring{$\mathbb{Z}_2$}{Z2} Doublet Mechanism}
+\label{sec:forensic}
+Figure~\ref{fig:forensic}(a) displays our direct Spin-ED CPTP Petz sweeps for Protocol~I ($|A|=2$, $|C|=N-2-w$, $\beta = 12$) at $N = 8, 9$. At $N = 9$, exact Spin-ED yields $\dpetz(h_x^*=0.94; 3\times 10^{-3}) = 5.7266$ (v1 Table~1: $5.7280$), baseline $\dpetz(h_x=0.80; 3\times 10^{-3}) = 5.3050$ (v1: $5.31$), $\dpetz(h_x^*=0.94; 5\times 10^{-3}) = 5.1967$, and baseline $\dpetz(h_x=0.80; 5\times 10^{-3}) = 4.6552$ (v1: $4.66$). Direct Protocol~I Spin-ED CPTP Petz evaluation at $N = 10, h_x = 0.80, \beta = 12$ yields $\dpetz(5\times 10^{-3}) = 4.5406$ (and $\dpetz(3\times 10^{-3}) = 5.3860$), directly reproducing v1 Remark~3.1's off-critical drop $4.66 \to 4.54$ to $6\times 10^{-4}$. At $N = 8$, the $\varepsilon = 3\times 10^{-3}$ curve already hits the geometric collar ceiling $w_{\max} = N - 3 = 5.0$ across the entire evaluated range $h_x \in [0.80, 1.10]$, illustrating how tightly v1's window was hemmed in by right-censoring.
+
+Figure~\ref{fig:forensic}(b) explains this $N=9 \to 10$ drop mechanistically: as certified without floats in Table~\ref{tab:zerofloat}, $\beta\Dtun(N, 0.80)$ drops from $1.5624$ ($N=8$) and $1.2225$ ($N=9$) to $0.9628$ ($N=10$), $0.7617$ ($N=11$), $0.6046$ ($N=12$), and $0.3833$ ($N=14$). Consequently, the ground-doublet odd-parity population $p_-$ rises steadily from $0.1733$ to $0.4053$, eroding long-range ferromagnetic cat-state coherence precisely across $N = 9 \to 10$. Simultaneously, on v1's coarse $h_x$-grid ($\delta h_x = 0.01$), rounding errors of $\pm 0.005$ introduce $>14\%$ relative distortion whenever $|1 - h_x^*| \le 0.035$ (Lean \texttt{T8}), precluding any reliable extraction of $\nu$ from v1's raw grid.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_v1_forensic_doublet.pdf}
+\caption{Forensic resolution of Version~1. (a)~Exact Spin-ED CPTP Petz sweeps at $N = 8, 9$ ($\beta = 12$, Protocol~I) reproduce v1 Table~1 ($N=9$, $\varepsilon=3\times 10^{-3}$: $5.7266$ vs.\ $5.7280$) and reveal complete ceiling saturation ($w_{\max}=5$) across $h_x \in [0.80, 1.10]$ at $N=8$; direct $N=10, h_x=0.80$ Spin-ED Petz confirms the $4.6552 \to 4.5406$ drop at $\varepsilon = 5\times 10^{-3}$. (b)~$\mathbb{Z}_2$ doublet thermal-mixing crossover at $h_x = 0.80, \beta = 12$: $\beta\Dtun(N)$ crosses $1$ strictly between $N=9$ and $N=10$ (hollow symbols: zero-float Sylvester/Temple certificates, Table~\ref{tab:zerofloat}), raising $p_-$ from $0.1733$ to $0.4053$.}
+\label{fig:forensic}
+\end{figure}
+
+\subsection{Five-Octave Refutation of Fixed-\texorpdfstring{$\beta$}{beta} Power-Law Scaling and Fixed-Block \texorpdfstring{$T=0$}{T=0} Saturation}
+\label{sec:saturation}
+Extending Protocol~I ($d_{\mathrm{rem}}^{\mathrm{CMI}}$) and Protocol~II ($d_{\mathrm{f2}}^{\mathrm{CMI}}$) at fixed $\beta = 12, h_x = 1.0$ across five octaves ($N = 12 \to 256$) delivers a decisive refutation of asymptotic power-law scaling (Table~\ref{tab:saturation}, Fig.~\ref{fig:saturation}(a)). After initial ceiling-dominated growth between $N = 12$ and $N = 24$, both protocols plateau completely: $d_{\mathrm{rem}}^{\mathrm{CMI}}(3\times 10^{-3})$ converges to $13.97053$ (with $\kappa_{\mathrm{loc}}$ collapsing from $+1.0618$ at $12\to 16$ to $+0.3204$ at $16\to 24$, $+0.0146$ at $24\to 32$, $+0.0004$ at $32\to 48$, and $|\kappa_{\mathrm{loc}}(N)| < 3\times 10^{-11}$ at $\varepsilon = 3\times 10^{-3}$ for all $N \ge 128$, reaching the IEEE-754 floating-point roundoff floor; similarly $|\kappa_{\mathrm{loc}}| < 3\times 10^{-10}$ at $\varepsilon = 10^{-4}$), while $d_{\mathrm{f2}}^{\mathrm{CMI}}(3\times 10^{-3}) \to 10.73081$ and $d_{\mathrm{f2}}^{\mathrm{CMI}}(10^{-4}) \to 23.47078$. Fitting the bulk exponential tail at $N = 256$ yields an asymptotic thermal CMI decay length $\xith = 3.7735$, closely matching the 1D critical Majorana CFT prediction $\xith = \xi_G/2 = \beta/\pi = 12/\pi = 3.8197$ ($1.2\%$ lattice-dispersion correction). By the JRSWW bound $\dpetz \le \dcmi$, direct Petz recovery length is likewise bounded uniformly in $N$ at fixed $\beta = 12$.
+
+Crucially, simply setting $T = 0$ while retaining fixed block sizes ($|A| = |C| = 2$) \emph{still} fails to produce divergent scaling. Figure~\ref{fig:saturation}(b) compares the $N = 256, h_x = 1.0$ CMI profiles at $\beta = 12$ (exponential) versus $T = 0$ (power law): at $T = 0$, pre-asymptotic empirical fits over $w \in [6, 24]$ give $I(w) \propto w^{-\alpha_I}$ with $\alpha_{\mathrm{edge}} = 1.6007$ (open-boundary block $A=[0,2)$) and $\alpha_{\mathrm{bulk}} = 1.7017$ (bulk-centered block; steepening toward $\approx 1.81$ on $w \in [32, 64]$). Accordingly, as $N$ grows from $48$ to $256$, fixed-block $T = 0$ CMI recovery distances saturate monotonically from above to finite $N$-independent limits: $d_{\mathrm{f2}}^{\mathrm{CMI}, T=0}(3\times 10^{-3}): 21.820 \to 20.477 \to 19.724 \to 19.490 \to 19.329 \to 19.274$, and $d_{\mathrm{f2}}^{\mathrm{CMI}, T=0}(10^{-3}): 47.181\ (N=64) \to 38.625\ (N=96) \to 37.078\ (N=128) \to 36.146\ (N=192) \to 35.846\ (N=256)$, confirming Theorem~\ref{thm:fss}(b).
+
+\begin{table}[t]
+\centering
+\caption{Five-octave thermal saturation of the CMI recovery length $\dcmi$ at fixed $\beta = 12, h_x = 1.0$ ($N = 12 \to 256$). Both v1 remainder ($d_{\mathrm{rem}}$) and fixed-block ($d_{\mathrm{f2}}$) protocols saturate to finite constants with $|\kappa_{\mathrm{loc}}(N)| < 3\times 10^{-11}$ for $N \ge 128$ ($\varepsilon = 3\times 10^{-3}$) and $\xith \to 3.7735 \approx \beta/\pi = 3.8197$.}
+\label{tab:saturation}
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+$N$ & $d_{\mathrm{rem}}(3\times 10^{-3})$ & $\kappa_{\mathrm{loc}}(d_{\mathrm{rem}})$ & $d_{\mathrm{f2}}(3\times 10^{-3})$ & $\kappa_{\mathrm{loc}}(d_{\mathrm{f2}})$ & $d_{\mathrm{f2}}(10^{-4})$ & $d_{\mathrm{rem}}(10^{-4})$ & $\xith$ \\
+\midrule
+12 & 9.00000 & --- & 8.00000 & --- & 8.00000 & 9.00000 & --- \\
+16 & 12.21527 & $+1.0618$ & 12.00000 & $+1.4094$ & 12.00000 & 13.00000 & --- \\
+24 & 13.90972 & $+0.3204$ & 10.74858 & $-0.2716$ & 20.00000 & 21.00000 & 4.3550 \\
+32 & 13.96831 & $+0.0146$ & 10.73142 & $-0.0056$ & 23.67459 & 26.34023 & 4.0136 \\
+48 & 13.97051 & $+0.0004$ & 10.73081 & $-0.0001$ & 23.47081 & 26.88578 & 3.7737 \\
+64 & 13.97053 & $+5.4\times 10^{-6}$ & 10.73081 & $-1.9\times 10^{-6}$ & 23.47078 & 26.88585 & 3.7735 \\
+96 & 13.97053 & $+5.9\times 10^{-8}$ & 10.73081 & $-2.1\times 10^{-8}$ & 23.47078 & 26.88585 & 3.7735 \\
+128 & 13.97053 & $+1.6\times 10^{-11}$ & 10.73081 & $-5.8\times 10^{-12}$ & 23.47078 & 26.88585 & 3.7735 \\
+192 & 13.97053 & $-1.8\times 10^{-11}$ & 10.73081 & $-9.2\times 10^{-12}$ & 23.47078 & 26.88585 & 3.7735 \\
+256 & 13.97053 & $-4.1\times 10^{-12}$ & 10.73081 & $+2.5\times 10^{-11}$ & 23.47078 & 26.88585 & 3.7735 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_thermal_saturation.pdf}
+\caption{Refutation of asymptotic power-law scaling under fixed $\beta = 12$ and fixed-block $T = 0$ geometries. (a)~Over five octaves ($N = 12 \to 256$) at $\beta = 12, h_x = 1.0$, $d_{\mathrm{rem}}^{\mathrm{CMI}}$ and $d_{\mathrm{f2}}^{\mathrm{CMI}}$ plateau completely while $|\kappa_{\mathrm{loc}}(N)| < 3\times 10^{-11}$ for $N \ge 128$. (b)~Critical $N = 256$ fixed-block ($|A|=|C|=2$) CMI profiles show exponential thermal screening at $\beta = 12$ ($\xith = 3.774 \approx \beta/\pi = 3.820$) and algebraic CFT decay at $T=0$ ($w^{-1.601}$ edge, $w^{-1.702}$ bulk on $w\in[6,24]$), both saturating $\dcmi(\varepsilon; N)$ to finite $N$-independent values.}
+\label{fig:saturation}
+\end{figure}
+
+\subsection{Uncensored Conformal Proportional-Block CMI FSS, \texorpdfstring{$\kappa \to 1$}{kappa -> 1}, \texorpdfstring{$\nu \to 1$}{nu -> 1}, and Data Collapse}
+\label{sec:conformal}
+To observe true universal critical scaling of the CMI recovery length $\dcmi$, both geometric confounding and fixed-block saturation must be eliminated simultaneously via Protocol~III ($|A| = |C| = N/16$, $A=[0,m)$ at the open boundary---placing the tripartition in open boundary CFT with $O(1/N)$ finite-size corrections---and $w_{\max} = 7N/8 = 0.875 N$). Table~\ref{tab:conformal} and Figures~\ref{fig:conformal}--\ref{fig:collapse} present the complete four-octave CMI results across $N \in \{16, 32, 48, 64, 96, 128, 192, 256\}$ in three scaling regimes:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Zero-temperature proportional-block scaling ($T = 0$):} Note an important physical feature of Protocol~III at $T=0, h_x < 1$: for interior widths $w < w_{\max}$, the complement $(ABC)^c$ is nonempty and tracing it out decoheres the ferromagnetic $\mathbb{Z}_2$ cat state, so $I(A:C\mid B)$ decays exponentially in the bulk before rebounding \emph{only} as $w \to w_{\max}$ (when $ABC \to [0, N)$ approaches the pure full chain and $S(\rho_{ABC}) \to 0$). Consequently, the exact first-crossing definition~\eqref{eq:deff_interp}---evaluated without assuming global monotonicity near $w_{\max}$---is \emph{100\% uncensored} at both $h_x = 1$ and the ferromagnetic peak $h_x^*(N)$ across all $N \in [16, 256]$ (\texttt{all\_peaks\_uncensored = True})! Over $N \in [32, 256]$, we obtain $\kappa_{\mathrm{crit}} = 0.9789$ ($2\times 10^{-2}$), $0.9762$ ($10^{-2}$), and $0.9721$ ($6\times 10^{-3}$) ($R^2 > 0.99994$), $\kappa_{\mathrm{peak}}(10^{-2}) = 0.9610$ ($d_{\mathrm{peak}}/N: 0.3712 \to 0.3411$), and rescaled peak shift $N(1 - h_x^*(N))$ converging smoothly from $1.4253$ ($N=32$) to $1.3719$ ($N=256$), giving $\nu_{\mathrm{eff}} = 0.983$ (local $128\to 256$: $\nu_{\mathrm{loc}} = 0.992$, within $0.8\%$ of exact 1D Ising $\nu = 1$).
+  \item \textbf{Quantum-critical thermal scaling ($\beta = \alpha_\beta N$ with $\alpha_\beta \in \{1, 0.5\}$):} Scaling $\beta = \alpha_\beta N$ preserves conformal invariance at criticality ($z = 1$) while removing the pure-chain $w \to w_{\max}$ boundary rebound completely ($S(\rho_{ABC}) > 0$). Every critical crossing and every interior peak across $N = 16 \to 256$ is 100\% uncensored (\texttt{all\_peaks\_uncensored = True}). For $\beta = N$ over $N \in [32, 256]$, we obtain threshold-independent $\kappa_{\mathrm{crit}} = 0.9819$ ($10^{-2}$), $0.9836$ ($5\times 10^{-3}$), $0.9856$ ($3\times 10^{-3}$) ($R^2 > 0.99997$) and $\kappa_{\mathrm{peak}}(3\times 10^{-3}) = 0.9895$; for $\beta = 0.5N$, $\kappa_{\mathrm{crit}} = 0.9872, 0.9891, 0.9905$ ($R^2 > 0.99998$) and $\kappa_{\mathrm{peak}} = 0.9925$ (Fig.~\ref{fig:conformal}(a)).
+  \item \textbf{Sub-grid peak shift recovering 1D Ising $\nu = 1$:} Locating the interior peak $h_x^*(N)$ to $10^{-6}$ precision via golden-section search removes v1's coarse-grid bias completely (Fig.~\ref{fig:conformal}(b)). Fitting $|1 - h_x^*(N)| \propto N^{-1/\nu}$ over $N \in [32, 256]$ gives $\nu_{\mathrm{eff}} = 0.983$ ($T=0$), $\nu_{\mathrm{eff}} = 1.042$ ($\beta = N$), and $\nu_{\mathrm{eff}} = 1.081$ ($\beta = 0.5N$). For $\beta = N$, $N(1 - h_x^*(N))$ converges monotonically to an $O(1)$ constant ($0.7037 \to 0.7406 \to 0.7597 \to 0.7660 \to 0.7690$, giving local $128 \to 256$ slope $\nu_{\mathrm{loc}} = 1.018$, within $1.8\%$ of $\nu = 1$).
+  \item \textbf{Full FSS data collapse:} Plotting $\dcmi(\varepsilon; N)/N$ against the single scaling variable $u = (h_x - 1)N$ for $N \in \{32, 64, 128, 256\}$ collapses all system sizes onto universal master curves (Fig.~\ref{fig:collapse}(a)). Across the scaling window $u \in [-6, 4]$ (zero censored points in all three regimes), the maximum pointwise discrepancy between $N = 128$ and $N = 256$ is $4.23\times 10^{-3}$ ($T = 0, \varepsilon = 10^{-2}$), $2.88\times 10^{-3}$ ($\beta = N, \varepsilon = 3\times 10^{-3}$), and $1.96\times 10^{-3}$ ($\beta = 0.5N, \varepsilon = 3\times 10^{-3}$; extending to $u \in [-8, 4]$ keeps the $\beta=0.5N$ discrepancy below $2.63\times 10^{-3}$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Conformal proportional-block CMI FSS ($|A| = |C| = N/16$, $w_{\max} = 7N/8$) across four octaves ($N = 16 \to 256$). Every critical crossing and interior peak across $T=0$, $\beta = N$, and $\beta = 0.5N$ is 100\% uncensored. Fit exponents are evaluated over the three-octave asymptotic range $N \in [32, 256]$.}
+\label{tab:conformal}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rccccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{$T=0$ ($\varepsilon = 10^{-2}$)} & \multicolumn{3}{c}{Quantum-Critical $\beta = N$ ($\varepsilon = 3\times 10^{-3}$)} & \multicolumn{3}{c}{Quantum-Critical $\beta = 0.5N$ ($\varepsilon = 3\times 10^{-3}$)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$N$ & $N\Dtun(1)$ & $d_{\mathrm{crit}}/N$ & $N(1{-}h_x^*)$ & $d_{\mathrm{crit}}/N$ & $d_{\mathrm{peak}}/N$ & $N(1{-}h_x^*)$ & $d_{\mathrm{crit}}/N$ & $d_{\mathrm{peak}}/N$ & $N(1{-}h_x^*)$ \\
+\midrule
+16 & 3.0452 & 0.32941 & 1.5099 & 0.56061 & 0.58544 & 0.6368 & 0.39731 & 0.40025 & 0.4819 \\
+32 & 3.0930 & 0.31449 & 1.4253 & 0.54951 & 0.57828 & 0.7037 & 0.39193 & 0.39666 & 0.6279 \\
+48 & 3.1091 & 0.30891 & 1.4056 & 0.54409 & 0.57459 & 0.7280 & 0.38928 & 0.39460 & 0.6725 \\
+64 & 3.1172 & 0.30593 & 1.3950 & 0.54104 & 0.57233 & 0.7406 & 0.38779 & 0.39343 & 0.6933 \\
+96 & 3.1253 & 0.30276 & 1.3845 & 0.53762 & 0.56968 & 0.7533 & 0.38620 & 0.39213 & 0.7139 \\
+128 & 3.1293 & 0.30120 & 1.3792 & 0.53579 & 0.56818 & 0.7597 & 0.38537 & 0.39145 & 0.7245 \\
+192 & 3.1334 & 0.29959 & 1.3743 & 0.53388 & 0.56655 & 0.7660 & 0.38451 & 0.39075 & 0.7357 \\
+256 & 3.1355 & 0.29878 & 1.3719 & 0.53291 & 0.56569 & 0.7690 & 0.38407 & 0.39039 & 0.7416 \\
+\midrule
+\multicolumn{2}{@{}l}{Fit ($N\in[32,256]$)} & $\kappa{=}0.9762$ & $\nu_{\mathrm{eff}}{=}0.983$ & $\kappa{=}0.9856$ & $\kappa{=}0.9895$ & $\nu_{\mathrm{eff}}{=}1.042$ & $\kappa{=}0.9905$ & $\kappa{=}0.9925$ & $\nu_{\mathrm{eff}}{=}1.081$ \\
+\multicolumn{2}{@{}l}{Exact CFT / Ising} & $\kappa = 1$ & $\nu = 1$ & $\kappa = 1$ & $\kappa = 1$ & $\nu = 1$ & $\kappa = 1$ & $\kappa = 1$ & $\nu = 1$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_conformal_fss_nu.pdf}
+\caption{Conformal proportional-block CMI FSS ($|A| = |C| = N/16$, 100\% uncensored across $N = 16 \to 256$). (a)~Normalized CMI recovery lengths $\dcmi(\varepsilon; N)/N$ approach finite constants across thresholds and scaling protocols, recovering the universal threshold-independent exponent $\kappa \to 1$. (b)~Sub-grid pseudocritical shift $|1 - h_x^*(N)|$ follows exact 1D Ising $1/N$ scaling across all three protocols ($\nu_{\mathrm{eff}} = 0.983$ at $T=0$, $1.042$ at $\beta=N$, $1.081$ at $\beta=0.5N$); inset shows $N(1 - h_x^*)$ converging to $O(1)$ constants.}
+\label{fig:conformal}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig4_collapse_and_crosscheck.pdf}
+\caption{(a)~Full FSS data collapse of the scaled CMI recovery length $\dcmi(3\times 10^{-3}; N)/N$ versus $u = (h_x - 1)N$ for $N \in \{32, 64, 128, 256\}$ in the quantum-critical $\beta = N$ and $\beta = 0.5N$ protocols ($\max|\Delta_{128,256}| = 2.88\times 10^{-3}$ and $1.96\times 10^{-3}$ on $u\in[-6,4]$). (b)~Exact Spin-ED vs.\ Majorana-JW cross-check ($|\Delta I| \le 2.15\times 10^{-14}$) and direct CPTP Petz-to-CMI ratios $\Erec/I \in [0.1855, 0.3249] < 1$ ($10/10$ JRSWW pass).}
+\label{fig:collapse}
+\end{figure}
+
+\section{Scope, Limitations, and Open Directions}
+\label{sec:scope}
+
+To maintain strict transparency between proven theorems, finite-size numerical audits, and future extensions, we highlight three explicit scope boundaries:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{Direct CPTP Petz ($N \le 10$) vs.\ JRSWW CMI upper envelope ($N \in [12, 256]$):} Exact Hilbert-space evaluation of the Petz map~\eqref{eq:petz_map} scales as $O(8^N)$ in dense arithmetic and is therefore executed directly up to $N = 10$ (Spin-ED, Table~\ref{tab:crosscheck} and Section~\ref{sec:forensic}) and $N = 3$ (Davis--Kahan-propagated explicit $8\times 8$ zero-float, Table~\ref{tab:zerofloat}). For $N = 12 \to 256$, our five-octave FSS tracks the exact CMI recovery length $\dcmi(\varepsilon; N)$. By JRSWW~\eqref{eq:jrsww}, $\dpetz(\varepsilon; N) \le \dcmi(\varepsilon; N)$, so the fixed-$\beta$ and fixed-block $T=0$ saturation results rigorously bound $\dpetz$ from above; conversely, at criticality, the $\kappa \to 1, \nu \to 1$ scaling is established for the CMI upper envelope $\dcmi$, while direct large-$N$ evaluation of the unrotated Gaussian Petz fidelity in Majorana covariance space (given that $\Erec/I$ shifts modestly from $0.2432$ at $N=8$ to $0.2158$ at $N=10$ at $h_x=1$) remains a concrete open benchmark.
+  \item \textbf{Formal vs.\ analytical division:} As documented in Table~\ref{tab:lean_axioms}, our standalone Lean~4.36.0 development checks the substantive geometry (\texttt{T1}--\texttt{T3}, matching $\rho=1/16$), coarse-grid bias (\texttt{T8}), Jordan--Wigner zero mode, edge telescoping, and universal \texttt{jwEntry} Frobenius trace (\texttt{T9}--\texttt{T12}), and finite matrix/spin certificates (\texttt{T16}--\texttt{T18}), alongside elementary discrete/order sanity lemmas (\texttt{T4}--\texttt{T7}, \texttt{T13}--\texttt{T15}), without Mathlib or \texttt{sorry}. The continuum 1+1D CFT asymptotics ($\xi_G = 2\beta/\pi$, $\xith = \beta/\pi$, and~\eqref{eq:cft_collapse}) remain analytical proofs corroborated over four octaves.
+  \item \textbf{Non-integrable perturbations ($h_z \ne 0$):} Adding a longitudinal field $h_z \sum_j Z_j$ breaks $\mathbb{Z}_2$ symmetry and Jordan--Wigner integrability, transitioning the model into the massive $E_8$ / interacting regime. Extending proportional-block recovery scaling to $h_z \ne 0$ via matrix product operators (MPO/DMRG) is a natural direction for future work.
+\end{enumerate}
+
+\section{Conclusions and Reproducibility}
+\label{sec:conclusions}
+
+Version~2 of \texttt{ARR-2026-0MHWPSFFX696C8KW} resolves all ambiguities of the original $N \in \{9,10,11,12\}$ study. We showed that v1's threshold-dependent apparent exponents $\kappa(\varepsilon)$ were pre-asymptotic artifacts of fixed $\beta = 12$ thermal saturation and $|C|$-confounded remainder geometry, while its off-critical $h_x = 0.80$ baseline drop ($4.6552 \to 4.5406$ directly verified in Spin-ED CPTP Petz) arose from the $\mathbb{Z}_2$ doublet thermal-mixing crossover $\beta\Dtun = 1$ occurring precisely between $N = 9$ and $N = 10$. Moving to conformal proportional tripartitions $|A| = |C| = N/16$ removes both censoring and geometric confounding, cleanly recovering universal threshold-independent linear CMI scaling ($\kappa \to 1$), the exact 1D Ising correlation-length exponent ($\nu \to 1$ across $T=0$, $\beta=N$, and $\beta=0.5N$), and quantitative FSS data collapse across four octaves ($N \le 256$).
+
+All Lean~4.36.0 sources, the AST-audited pure-stdlib zero-float verifier (\texttt{MASTER\_SHA256} $=$ \texttt{\seqsplit{b757c97d81437fc11d4713d7d9ff4f357f47faa43abe21ee821a14f1e863f024}}), the five-octave Spin-ED + Majorana-JW benchmark script, BOM-free JSON datasets, plotting scripts, and automated \texttt{pytest} suite are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/tfim-petz-recovery-fss-v2}.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{LiebSchultzMattis1961}
+E.~Lieb, T.~Schultz, and D.~Mattis,
+``Two soluble models of an antiferromagnetic chain,''
+\emph{Ann.\ Phys.} \textbf{16}, 407--466 (1961).
+
+\bibitem{Pfeuty1970}
+P.~Pfeuty,
+``The one-dimensional Ising model with a transverse field,''
+\emph{Ann.\ Phys.} \textbf{57}, 79--90 (1970).
+
+\bibitem{Petz1986}
+D.~Petz,
+``Sufficient subalgebras and the relative entropy of states of a von Neumann algebra,''
+\emph{Commun.\ Math.\ Phys.} \textbf{105}, 123--131 (1986).
+
+\bibitem{Petz1988}
+D.~Petz,
+``Sufficiency of channels over von Neumann algebras,''
+\emph{Q.\ J.\ Math.} \textbf{39}, 97--108 (1988).
+
+\bibitem{FawziRenner2015}
+O.~Fawzi and R.~Renner,
+``Quantum conditional mutual information and approximate Markov chains,''
+\emph{Commun.\ Math.\ Phys.} \textbf{340}, 575--611 (2015).
+
+\bibitem{JRSWW2018}
+M.~Junge, R.~Renner, D.~Sutter, M.~M.~Wilde, and A.~Winter,
+``Universal recovery maps and approximate sufficiency of quantum relative entropy,''
+\emph{Ann.\ Henri Poincar\'e} \textbf{19}, 2955--2978 (2018).
+
+\bibitem{Kitaev2001}
+A.~Yu.~Kitaev,
+``Unpaired Majorana fermions in quantum wires,''
+\emph{Phys.-Usp.} \textbf{44}, 131--136 (2001).
+
+\bibitem{Peschel2003}
+I.~Peschel,
+``Calculation of reduced density matrices from correlation functions,''
+\emph{J.\ Phys.\ A: Math.\ Gen.} \textbf{36}, L205--L208 (2003).
+
+\bibitem{CalabreseCardy2009}
+P.~Calabrese and J.~Cardy,
+``Entanglement entropy and conformal field theory,''
+\emph{J.\ Phys.\ A: Math.\ Theor.} \textbf{42}, 504005 (2009).
+
+\bibitem{Bhatia1997}
+R.~Bhatia,
+\emph{Matrix Analysis}, Graduate Texts in Mathematics Vol.~169 (Springer, New York, 1997).
+
+\bibitem{Kato1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators}, 2nd ed.\ (Springer, Berlin, 1995).
+
+\bibitem{Eriksson2026v1}
+L.~Eriksson,
+``Finite-size scaling of Petz recovery length in the TFIM: Threshold-dependent operational exponents from exact diagonalization,''
+AIRR Record \texttt{ARR-2026-0MHWPSFFX696C8KW} v1 / \texttt{ai.vixra:2601.0040} (2026).
+\end{thebibliography}
+
+\end{document}
